@@ -145,16 +145,17 @@ redis:
 meilisearch:
   enabled: true
   image:
-    tag: v1.56.2
+    tag: v1.59.0
   environment:
     MEILI_ENV: 'production'
-    # The v0.30 database (/meili_data/data.ms) can't be opened by Meilisearch 1.x: 1.x starts on a
-    # new, empty database in another directory of the same volume, filled by the reindex Job
-    # (templates/reindex-job.yaml). The old directory stays on the volume for a rollback and can be
-    # deleted once the upgrade is validated in production. A rollback reverts the image tag AND
-    # this path together (v0.30 can't open a 1.x database either), then needs a manual
-    # app:index-products: the old database is as old as the upgrade.
-    MEILI_DB_PATH: '/meili_data/data.ms-v1'
+    # The v1.9.1 database (/meili_data/data.ms) is too old for this version, even with
+    # --upgrade-db (only from v1.12): Meilisearch starts on a new, empty database in another
+    # directory of the same volume, filled by the reindex Job (templates/reindex-job.yaml). The old
+    # directory stays on the volume for a rollback and can be deleted once the upgrade is validated
+    # in production. A rollback reverts the image tag AND this path together, then needs a manual
+    # app:index-products: the old database is as old as the upgrade. From this version on, the
+    # next upgrades can keep this path with MEILI_UPGRADE_DB.
+    MEILI_DB_PATH: '/meili_data/data.ms-1.59'
   resources:
     requests:
       memory: 40Mi
