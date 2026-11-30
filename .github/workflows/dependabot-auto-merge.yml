@@ -31,8 +31,11 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      # Only on staging (preprod): main is production and must never receive
+      # an automatic merge, only staging -> main PRs.
       - name: auto-merge
         if: |
+          github.event.pull_request.base.ref == 'staging' &&
           vars.DEPENDABOT_AUTOMERGE == 'patch' &&
           steps.meta.outputs.update-type == 'version-update:semver-patch'
         run: gh pr merge --auto --squash "$PR_URL"
