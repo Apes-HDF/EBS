@@ -78,7 +78,8 @@ updates:
     schedule: { interval: weekly, day: monday }
     commit-message:
       prefix: "chore(deps)"
-    cooldown: { default-days: 7, semver-major-days: 30 }
+    # semver-*-days is not supported for helm (nor docker): default-days only
+    cooldown: { default-days: 7 }
     groups:
       helm-patch:
         applies-to: version-updates
@@ -108,7 +109,7 @@ updates:
     schedule: { interval: weekly, day: monday }
     commit-message:
       prefix: "chore(deps)"
-    cooldown: { default-days: 7, semver-major-days: 30 }
+    cooldown: { default-days: 7 }
     groups:
       docker-patch:
         applies-to: version-updates
