@@ -39,7 +39,7 @@
         "meilisearch/meilisearch-php": "^1.0",
         "moneyphp/money": "^3.3",
         "nelmio/cors-bundle": "^2.2",
-        "nesbot/carbon": "^2.66",
+        "nesbot/carbon": "^3.15",
         "nyholm/psr7": "^1.0",
         "odolbeau/phone-number-bundle": "^3.9",
         "payum/offline": "^1.7",
