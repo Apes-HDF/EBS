@@ -20,8 +20,10 @@ spec:
     metadata:
       annotations:
         rollme: {{ randAlphaNum 5 | quote }}
+      # Same labels as the CronJobs: egress opened by allow-app-jobs (networkpolicy-app-jobs.yaml),
+      # ingress accepted by CNPG, Redis and Meilisearch, and not a Service endpoint.
       labels:
-        {{- include "plateforme-ebs.selectorLabelsReindex" . | nindent 8 }}
+        {{- include "plateforme-ebs.selectorLabelsJobs" . | nindent 8 }}
     spec:
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:

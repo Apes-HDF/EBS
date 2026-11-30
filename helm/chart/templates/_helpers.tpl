@@ -81,16 +81,9 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
-Selector labels Meilisearch reindex job (own labels so it isn't picked up as a Service endpoint)
-*/}}
-{{- define "plateforme-ebs.selectorLabelsReindex" -}}
-app.kubernetes.io/name: {{ include "plateforme-ebs.name" . }}-reindex
-app.kubernetes.io/instance: {{ .Release.Name }}
-{{- end }}
-
-{{/*
-The reindex Job only runs when the fixtures Job doesn't: the latter already indexes the products,
-and two concurrent indexations would conflict on the swap index.
+Vrai si le Job de réindexation Meilisearch (reindex-job.yaml) est rendu. Il ne tourne que sans le
+Job de fixtures : ce dernier indexe déjà les produits, et deux indexations simultanées se
+gêneraient sur l'index de swap.
 */}}
 {{- define "plateforme-ebs.reindexJobEnabled" -}}
 {{- if and .Values.meilisearch.enabled .Values.php.reindexJob.enabled (not .Values.php.fixtureJob.enabled) }}true{{ end }}
@@ -108,10 +101,11 @@ app.kubernetes.io/part-of: {{ include "plateforme-ebs.name" . }}
 {{- end }}
 
 {{/*
-Vrai si au moins un CronJob applicatif est rendu (cronjobs/*.yaml, cronjob-fixture-reset.yaml).
+Vrai si au moins un CronJob applicatif (cronjobs/*.yaml, cronjob-fixture-reset.yaml) ou le Job de
+réindexation (reindex-job.yaml) est rendu : tous portent plateforme-ebs.selectorLabelsJobs.
 */}}
 {{- define "plateforme-ebs.jobsEnabled" -}}
-{{- if or .Values.dailyCronjobs.enabled .Values.php.fixtureCron.enabled }}true{{- end }}
+{{- if or .Values.dailyCronjobs.enabled .Values.php.fixtureCron.enabled (include "plateforme-ebs.reindexJobEnabled" .) }}true{{- end }}
 {{- end }}
 
 {{/*
