@@ -26,11 +26,11 @@ appVersion: 0.0.1
 
 dependencies:
   - name: external-dns
-    version: ~5.4.15
+    version: "~9.0.3"
     repository: https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami
     condition: external-dns.enabled
   - name: redis
-    version: 0.38.1
+    version: 0.40.0
     repository: oci://registry-1.docker.io/cloudpirates
     condition: redis.enabled
   - name: meilisearch
