@@ -179,7 +179,7 @@
         "symfony/debug-bundle": "6.4.*",
         "symfony/maker-bundle": "^1.47",
         "symfony/panther": "^2.0",
-        "symfony/phpunit-bridge": "^6.1",
+        "symfony/phpunit-bridge": "^8.1",
         "symfony/web-profiler-bundle": "6.4.*",
         "zenstruck/messenger-test": "^1.5"
     }
