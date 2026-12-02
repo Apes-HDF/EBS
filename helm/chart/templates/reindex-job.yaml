@@ -11,6 +11,9 @@ metadata:
     {{- include "plateforme-ebs.labels" . | nindent 4 }}
   annotations:
     "helm.sh/hook": "post-install,post-upgrade"
+    # After the fixtures Job (weight 0) when it runs: ArgoCD maps the weight to a sync wave and
+    # starts a wave once the previous one is done, so both indexations never overlap.
+    "helm.sh/hook-weight": "1"
     "helm.sh/hook-delete-policy": "before-hook-creation"
 spec:
   backoffLimit: 3

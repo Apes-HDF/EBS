@@ -39,7 +39,7 @@ php:
   fixtureJob:
     enabled: false
   # Rebuilds the Meilisearch index from the database after each sync (app:index-products, see
-  # templates/reindex-job.yaml). Skipped when fixtureJob is enabled, which already does it.
+  # templates/reindex-job.yaml). Runs after the fixtures Job when both are enabled (nonprod).
   reindexJob:
     enabled: true
 

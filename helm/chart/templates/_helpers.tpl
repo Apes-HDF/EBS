@@ -81,12 +81,12 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
-Vrai si le Job de réindexation Meilisearch (reindex-job.yaml) est rendu. Il ne tourne que sans le
-Job de fixtures : ce dernier indexe déjà les produits, et deux indexations simultanées se
-gêneraient sur l'index de swap.
+Vrai si le Job de réindexation Meilisearch (reindex-job.yaml) est rendu. Avec le Job de fixtures
+(nonprod), il passe après lui (hook-weight), pour ne pas se gêner sur l'index de swap : le Job est
+ainsi testé en nonprod à chaque synchro avant d'arriver en prod.
 */}}
 {{- define "plateforme-ebs.reindexJobEnabled" -}}
-{{- if and .Values.meilisearch.enabled .Values.php.reindexJob.enabled (not .Values.php.fixtureJob.enabled) }}true{{ end }}
+{{- if and .Values.meilisearch.enabled .Values.php.reindexJob.enabled }}true{{ end }}
 {{- end }}
 
 {{/*
