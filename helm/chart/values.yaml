@@ -38,6 +38,10 @@ php:
     enabled: false
   fixtureJob:
     enabled: false
+  # Rebuilds the Meilisearch index from the database after each sync (app:index-products, see
+  # templates/reindex-job.yaml). Runs after the fixtures Job when both are enabled (nonprod).
+  reindexJob:
+    enabled: true
 
 dailyCronjobs:
   enabled: true
@@ -141,9 +145,17 @@ redis:
 meilisearch:
   enabled: true
   image:
-    tag: v1.9.1
+    tag: v1.59.0
   environment:
     MEILI_ENV: 'production'
+    # The v1.9.1 database (/meili_data/data.ms) is too old for this version, even with
+    # --upgrade-db (only from v1.12): Meilisearch starts on a new, empty database in another
+    # directory of the same volume, filled by the reindex Job (templates/reindex-job.yaml). The old
+    # directory stays on the volume for a rollback and can be deleted once the upgrade is validated
+    # in production. A rollback reverts the image tag AND this path together, then needs a manual
+    # app:index-products: the old database is as old as the upgrade. From this version on, the
+    # next upgrades can keep this path with MEILI_UPGRADE_DB.
+    MEILI_DB_PATH: '/meili_data/data.ms-1.59'
   resources:
     requests:
       memory: 40Mi
@@ -234,6 +246,9 @@ resources:
     requests:
       memory: 100Mi
   fixtures:
+    requests:
+      memory: 100Mi
+  reindex:
     requests:
       memory: 100Mi
 
