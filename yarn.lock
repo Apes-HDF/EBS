@@ -259,6 +259,13 @@
   dependencies:
     "@babel/types" "^7.29.17"
 
+"@babel/parser@^7.29.18":
+  version "7.29.19"
+  resolved "https://registry.yarnpkg.com/@babel/parser/-/parser-7.29.19.tgz#f30ac9cadcf53d9162953adebd75fe758b7cbdde"
+  integrity sha512-zLFoY8ICIT25yZLAN+y6TwE6B2tCqS0N68EKlsIIaF+7l2uYt10aytozcrz8rd3NIyYSJmDPw1cGmsHj0ePprg==
+  dependencies:
+    "@babel/types" "^7.29.18"
+
 "@babel/plugin-bugfix-firefox-class-in-computed-class-key@^7.29.17":
   version "7.29.17"
   resolved "https://registry.yarnpkg.com/@babel/plugin-bugfix-firefox-class-in-computed-class-key/-/plugin-bugfix-firefox-class-in-computed-class-key-7.29.17.tgz#543ae1032bb1437147b31827e451d7c6fad08921"
@@ -642,12 +649,12 @@
     "@babel/helper-plugin-utils" "^7.29.17"
 
 "@babel/plugin-transform-regenerator@^7.29.17":
-  version "7.29.17"
-  resolved "https://registry.yarnpkg.com/@babel/plugin-transform-regenerator/-/plugin-transform-regenerator-7.29.17.tgz#9c51151a0cfefac2812c1acafde50f2bb662b8ea"
-  integrity sha512-eYOeX3AUcgvVatFST0l5R2a7J71sCqkckgB1+I8UT+cQrixj2XKvC/el/zu/2Exe3o8IhmTJ9dBwCUW8DDXr5A==
+  version "7.29.18"
+  resolved "https://registry.yarnpkg.com/@babel/plugin-transform-regenerator/-/plugin-transform-regenerator-7.29.18.tgz#6699d3813c085803ae0302e707a516cf83c7b773"
+  integrity sha512-z8a3wSjZPb6lq8wH4iD+Q+UKvvx+Oku6ZK3J2dNJOqiB4vQuVPJ83Ywe9Ir+NZyZRT/hw8ub9AkqH257i5R1ow==
   dependencies:
     "@babel/helper-plugin-utils" "^7.29.17"
-    "@babel/traverse" "^7.29.17"
+    "@babel/traverse" "^7.29.18"
 
 "@babel/plugin-transform-regexp-modifiers@^7.29.17":
   version "7.29.17"
@@ -839,10 +846,31 @@
     "@babel/types" "^7.29.17"
     debug "^4.3.1"
 
+"@babel/traverse@^7.29.18":
+  version "7.29.18"
+  resolved "https://registry.yarnpkg.com/@babel/traverse/-/traverse-7.29.18.tgz#b9d69864e44d51e635b85052689273b89d159821"
+  integrity sha512-4d9bEGBJqWmJAih7+fkSQQIzcnmzhXhk4Y7s3iBNj+EMBN/IkmX//3wa0HG0hH4vzf0oJfbqg0FWCmVn7rTFAQ==
+  dependencies:
+    "@babel/code-frame" "^7.29.17"
+    "@babel/generator" "^7.29.17"
+    "@babel/helper-globals" "^7.29.17"
+    "@babel/parser" "^7.29.18"
+    "@babel/template" "^7.29.17"
+    "@babel/types" "^7.29.18"
+    debug "^4.3.1"
+
 "@babel/types@^7.29.17":
   version "7.29.17"
   resolved "https://registry.yarnpkg.com/@babel/types/-/types-7.29.17.tgz#b3b9489d437876ae8147ddaec07a3866c9cd1d35"
   integrity sha512-kzo3lZUbI0gARA4QvhmOTH/aws2SrZ880ECQRIjPPSrdfBM0bZCkj1U7UN2fB0GNeXayqCiLVXa2+1jAhn377Q==
+  dependencies:
+    "@babel/helper-string-parser" "^7.29.17"
+    "@babel/helper-validator-identifier" "^7.29.17"
+
+"@babel/types@^7.29.18":
+  version "7.29.18"
+  resolved "https://registry.yarnpkg.com/@babel/types/-/types-7.29.18.tgz#a00bedd2847e7daa2ad3195b43bd7bbccc3313e2"
+  integrity sha512-mE7CnaDw8d6YZeACu9N6OVAI/XJ0G4QmWGBfQ0jC+1UOvZheAwPeygLhDZ1sCce9lR4q/NuCfa4r6Jqs86Mgcg==
   dependencies:
     "@babel/helper-string-parser" "^7.29.17"
     "@babel/helper-validator-identifier" "^7.29.17"
