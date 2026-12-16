@@ -1,7 +1,7 @@
 {
     "devDependencies": {
-        "@babel/core": "^7.29.7",
-        "@babel/preset-env": "^7.29.7",
+        "@babel/core": "^7.29.17",
+        "@babel/preset-env": "^7.29.17",
         "@hotwired/stimulus": "^3.2.2",
         "@popperjs/core": "^2.11.8",
         "@symfony/stimulus-bridge": "^3.2.0",
@@ -11,7 +11,7 @@
         "bootstrap-icons": "^1.13.1",
         "core-js": "^3.50.0",
         "eslint": "10.15.0",
-        "globals": "^17.14.0",
+        "globals": "^17.15.0",
         "regenerator-runtime": "^0.14.1",
         "sass": "^1.105.0",
         "sass-loader": "^17.0.1",
@@ -33,7 +33,7 @@
     },
     "dependencies": {
         "@fortawesome/fontawesome-free": "^7.3.1",
-        "@sentry/browser": "^11.19.0",
+        "@sentry/browser": "^11.23.0",
         "flatpickr": "^4.6.13"
     },
     "resolutions": {

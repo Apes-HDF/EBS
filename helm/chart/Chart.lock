@@ -1,0 +1,15 @@
+dependencies:
+- name: external-dns
+  repository: https://raw.githubusercontent.com/bitnami/charts/archive-full-index/bitnami
+  version: 5.4.16
+- name: redis
+  repository: oci://registry-1.docker.io/cloudpirates
+  version: 0.38.1
+- name: meilisearch
+  repository: https://meilisearch.github.io/meilisearch-kubernetes
+  version: 0.42.0
+- name: maildev
+  repository: https://pando85.github.io/helm-maildev/
+  version: 0.3.1
+digest: sha256:8e0254a8c1b3cfc8377649c79446de6f6d9b2a6ee0f1222a8634f63e687b0d8b
+generated: "2026-12-07T13:45:28.049082519+01:00"

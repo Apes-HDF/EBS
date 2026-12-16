@@ -10,8 +10,9 @@ ARG CADDY_VERSION=2.11.4
 ARG CADDY_BUILD_VERSION=2.11.6
 ARG VULCAIN_VERSION=1.4.2
 ARG KIN_OPENAPI_VERSION=0.149.0
-ARG X_NET_VERSION=0.62.0
+ARG X_NET_VERSION=0.64.0
 ARG GO_JOSE_VERSION=4.1.6
+ARG KLAUSPOST_COMPRESS_VERSION=1.20.2
 ARG GO_VERSION=1.26
 
 # yarn build
@@ -31,8 +32,8 @@ RUN yarn build
 # Prod image
 FROM php:${PHP_VERSION}-fpm-alpine AS app_php
 
-# needed for security update until base image is updated
-RUN apk upgrade --no-cache libcurl curl openssl openssl-dev libressl libcrypto3 libssl3 nghttp2-libs brotli-libs
+# needed for security updates until the base image is updated (full upgrade, no per-package pinning)
+RUN apk upgrade --no-cache
 
 # Allow to use development versions of Symfony
 ARG STABILITY="stable"
@@ -201,6 +202,8 @@ ARG KIN_OPENAPI_VERSION
 ARG X_NET_VERSION
 # Pulled by caddy, pinned for CVE-2026-116587 until a caddy release bumps it
 ARG GO_JOSE_VERSION
+# Pulled by caddy, pinned for CVE-2026-116591 until a caddy release bumps it
+ARG KLAUSPOST_COMPRESS_VERSION
 
 RUN go install github.com/caddyserver/xcaddy/cmd/xcaddy@latest
 
@@ -209,7 +212,8 @@ RUN xcaddy build v${CADDY_BUILD_VERSION} \
 	--with github.com/dunglas/vulcain/caddy@v${VULCAIN_VERSION} \
 	--with github.com/getkin/kin-openapi/openapi3@v${KIN_OPENAPI_VERSION} \
 	--with golang.org/x/net/http2@v${X_NET_VERSION} \
-	--with github.com/go-jose/go-jose/v4@v${GO_JOSE_VERSION}
+	--with github.com/go-jose/go-jose/v4@v${GO_JOSE_VERSION} \
+	--with github.com/klauspost/compress@v${KLAUSPOST_COMPRESS_VERSION}
 
 # Caddy image
 FROM caddy:${CADDY_VERSION} AS app_caddy
@@ -222,7 +226,7 @@ COPY --from=app_caddy_builder --chmod=555 /usr/bin/caddy /usr/bin/caddy
 COPY --from=app_php /srv/app/public public/
 COPY docker/caddy/Caddyfile /etc/caddy/Caddyfile
 
-# needed for security update until base image is updated
-RUN apk upgrade --no-cache libcurl curl openssl openssl-dev libcrypto3 libssl3 nghttp2-libs brotli-libs musl musl-utils zlib
+# needed for security updates until the base image is updated (full upgrade, no per-package pinning)
+RUN apk upgrade --no-cache
 
 WORKDIR /srv/app

@@ -7,6 +7,14 @@ route:
 
 # Matches create_cnpg_backup = true on the "plateforme-ebs" namespace in opentofu-scaleway-infra-mut.
 cnpg:
+  # Base values request 50Mi only, while the instance uses ~125-145Mi p95 / ~140-170Mi max (7d).
+  # Memory request = limit (Guaranteed QoS for memory, as recommended by CNPG), no CPU limit.
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 256Mi
   monitoring:
     podMonitor:
       enabled: true

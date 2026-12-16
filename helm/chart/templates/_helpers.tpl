@@ -81,6 +81,15 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
+Vrai si le Job de réindexation Meilisearch (reindex-job.yaml) est rendu. Avec le Job de fixtures
+(nonprod), il passe après lui (hook-weight), pour ne pas se gêner sur l'index de swap : le Job est
+ainsi testé en nonprod à chaque synchro avant d'arriver en prod.
+*/}}
+{{- define "plateforme-ebs.reindexJobEnabled" -}}
+{{- if and .Values.meilisearch.enabled .Values.php.reindexJob.enabled }}true{{ end }}
+{{- end }}
+
+{{/*
 Selector labels CronJobs (pods bin/console) : distincts de plateforme-ebs.selectorLabels pour
 ne pas devenir endpoints du Service ni recevoir le trafic entrant de allow-app ; leur trafic
 sortant est ouvert par networkpolicy-app-jobs.yaml.
@@ -92,10 +101,11 @@ app.kubernetes.io/part-of: {{ include "plateforme-ebs.name" . }}
 {{- end }}
 
 {{/*
-Vrai si au moins un CronJob applicatif est rendu (cronjobs/*.yaml, cronjob-fixture-reset.yaml).
+Vrai si au moins un CronJob applicatif (cronjobs/*.yaml, cronjob-fixture-reset.yaml) ou le Job de
+réindexation (reindex-job.yaml) est rendu : tous portent plateforme-ebs.selectorLabelsJobs.
 */}}
 {{- define "plateforme-ebs.jobsEnabled" -}}
-{{- if or .Values.dailyCronjobs.enabled .Values.php.fixtureCron.enabled }}true{{- end }}
+{{- if or .Values.dailyCronjobs.enabled .Values.php.fixtureCron.enabled (include "plateforme-ebs.reindexJobEnabled" .) }}true{{- end }}
 {{- end }}
 
 {{/*
