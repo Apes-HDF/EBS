@@ -12,7 +12,11 @@
 # Dependabot puts a dependency in the most specific matching group, not the first
 # one: the other groups therefore explicitly exclude patch updates, otherwise they
 # would capture them and the mixed minor+patch pull request would not be merged.
-# They keep collecting the minor (and, where they did, major) updates for review.
+# They keep collecting the minor updates for review.
+# Major version updates are ignored on composer and npm: they are out of the
+# maintenance contract and handled manually (quoted to the client). The ignore
+# rule only concerns version updates: security updates with a minor or patch fix
+# are still proposed.
 # `allow: dependency-type: all` on composer and npm also updates indirect
 # dependencies in the lockfile (e.g. Symfony components pulled in by a bundle).
 version: 2
@@ -30,6 +34,9 @@ updates:
       semver-major-days: 30
     allow:
       - dependency-type: all
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       composer-patch:
         applies-to: version-updates
@@ -43,7 +50,7 @@ updates:
         applies-to: version-updates
         dependency-type: development
         patterns: ["*"]
-        update-types: ["minor", "major"]
+        update-types: ["minor"]
       prod-minor-patch:
         applies-to: version-updates
         dependency-type: production
@@ -58,6 +65,9 @@ updates:
     cooldown: { default-days: 7, semver-major-days: 30 }
     allow:
       - dependency-type: all
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-patch:
         applies-to: version-updates
@@ -67,7 +77,7 @@ updates:
         applies-to: version-updates
         dependency-type: development
         patterns: ["*"]
-        update-types: ["minor", "major"]
+        update-types: ["minor"]
       npm-prod:
         applies-to: version-updates
         dependency-type: production

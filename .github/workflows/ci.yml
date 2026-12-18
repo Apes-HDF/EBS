@@ -1,7 +1,13 @@
 name: CI
 
+# push limité aux branches d'intégration et de prod : une branche de PR (dependabot comprise)
+# n'est testée qu'une fois, par l'événement pull_request.
 on:
     push:
+        branches:
+            - staging
+            - main
+    pull_request: ~
 
 jobs:
     build:
