@@ -1,13 +1,7 @@
-# Une ligne par CVE, toujours avec sa raison et sa date de revue. À retirer dès que le correctif
-# est publié (le cache de la couche `apk upgrade` est invalidé chaque jour, cf. Dockerfile).
+# Une ligne par CVE ignorée, toujours précédée de sa raison et d'une date de revue, au format :
+# # <paquet> (<image>) : <raison> : pas de correctif mineur au <AAAA-MM-JJ>, à retirer dès <version>
+# CVE-XXXX-YYYY
+#
 # Les 10 entrées précédentes (binaire caddy, libxml2, expat…) ont été retirées le 2026-12-18 :
-# Trivy ne les détecte plus dans les images.
-
-# busybox, busybox-binsh, ssl_client (php : Alpine 3.24, caddy : Alpine 3.23) : correctif annoncé
-# (1.37.0-r33/r35 en 3.24, r32/r34 en 3.23) mais pas encore publié dans les dépôts Alpine stables
-# au 2026-12-18 (apk policy : r32 / r31 seulement), à retirer dès busybox 1.37.0-r35 (3.24) et r34 (3.23).
-CVE-2026-124747
-CVE-2026-38754
-# sqlite-libs (php, Alpine 3.24) : correctif 3.54.1-r1 pas encore publié dans le dépôt Alpine 3.24
-# au 2026-12-18, à retirer dès sqlite-libs 3.54.1-r1.
-CVE-2026-119586
+# Trivy ne les détecte plus dans les images. Les paquets Alpine sont mis à jour chaque jour
+# (cache de la couche `apk upgrade` invalidé par APK_UPGRADE_DATE, cf. Dockerfile).
