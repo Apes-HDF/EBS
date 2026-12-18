@@ -41,11 +41,18 @@ jobs:
           type=raw,value=nonprod-{{sha}},enable=${{ github.ref == 'refs/heads/staging' }}
           type=sha,enable=${{ github.event_name == 'pull_request' }}
 
+    # Invalide une fois par jour le cache de la couche `apk upgrade` (cf. Dockerfile)
+    - name: Date of the Alpine upgrade
+      id: apk
+      run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
     - name: Build/Push
       uses: docker/build-push-action@v7
       with:
         context: .
         target: ${{ matrix.target }}
+        build-args: |
+          APK_UPGRADE_DATE=${{ steps.apk.outputs.date }}
         tags: ${{ steps.meta.outputs.tags }}
         push: true
         cache-from: |

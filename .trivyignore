@@ -1,10 +1,7 @@
-CVE-2025-30204
-GHSA-c2pc-g5qf-rfrf
-CVE-2024-8176
-CVE-2024-55549
-CVE-2025-24855
-CVE-2025-59530
-CVE-2026-32280
-CVE-2026-32281
-CVE-2026-32283
-CVE-2026-33810
+# Une ligne par CVE ignorée, toujours précédée de sa raison et d'une date de revue, au format :
+# # <paquet> (<image>) : <raison> : pas de correctif mineur au <AAAA-MM-JJ>, à retirer dès <version>
+# CVE-XXXX-YYYY
+#
+# Les 10 entrées précédentes (binaire caddy, libxml2, expat…) ont été retirées le 2026-12-18 :
+# Trivy ne les détecte plus dans les images. Les paquets Alpine sont mis à jour chaque jour
+# (cache de la couche `apk upgrade` invalidé par APK_UPGRADE_DATE, cf. Dockerfile).
