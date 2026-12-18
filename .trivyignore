@@ -1,10 +1,13 @@
-CVE-2025-30204
-GHSA-c2pc-g5qf-rfrf
-CVE-2024-8176
-CVE-2024-55549
-CVE-2025-24855
-CVE-2025-59530
-CVE-2026-32280
-CVE-2026-32281
-CVE-2026-32283
-CVE-2026-33810
+# Une ligne par CVE, toujours avec sa raison et sa date de revue. À retirer dès que le correctif
+# est publié (le cache de la couche `apk upgrade` est invalidé chaque jour, cf. Dockerfile).
+# Les 10 entrées précédentes (binaire caddy, libxml2, expat…) ont été retirées le 2026-12-18 :
+# Trivy ne les détecte plus dans les images.
+
+# busybox, busybox-binsh, ssl_client (php : Alpine 3.24, caddy : Alpine 3.23) : correctif annoncé
+# (1.37.0-r33/r35 en 3.24, r32/r34 en 3.23) mais pas encore publié dans les dépôts Alpine stables
+# au 2026-12-18 (apk policy : r32 / r31 seulement), à retirer dès busybox 1.37.0-r35 (3.24) et r34 (3.23).
+CVE-2026-124747
+CVE-2026-38754
+# sqlite-libs (php, Alpine 3.24) : correctif 3.54.1-r1 pas encore publié dans le dépôt Alpine 3.24
+# au 2026-12-18, à retirer dès sqlite-libs 3.54.1-r1.
+CVE-2026-119586
