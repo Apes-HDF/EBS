@@ -3,6 +3,9 @@ name: Image scan
 # Analyse les images de production (php et caddy) avec Trivy. Dependabot ne met à jour que
 # les tags des images de base : il ne signale pas les failles des paquets qu'elles contiennent.
 # Workflow séparé du build : un échec ici ne bloque ni le build ni le déploiement.
+# Sur une pull request, le scan est un rapport (visible dans les logs du job) : une CVE de
+# l'image sans rapport avec la PR ne la bloque plus. Il reste bloquant (exit-code 1) sur
+# push vers staging et main, sur le scan planifié et en lancement manuel.
 on:
   pull_request:
     paths:
@@ -16,6 +19,7 @@ on:
       - '.github/workflows/image-scan.yml'
   push:
     branches:
+      - staging
       - main
     paths:
       - 'Dockerfile'
@@ -64,13 +68,14 @@ jobs:
         load: true
         cache-from: |
           type=gha,scope=${{ github.ref }}-${{ matrix.target }}
+          type=gha,scope=refs/heads/staging-${{ matrix.target }}
           type=gha,scope=refs/heads/main-${{ matrix.target }}
 
     - name: Scan the image with Trivy
       uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
       with:
         image-ref: ebs-${{ matrix.target }}:scan
-        exit-code: '1'
+        exit-code: ${{ github.event_name == 'pull_request' && '0' || '1' }}
         ignore-unfixed: true
         vuln-type: os,library
         severity: CRITICAL,HIGH
