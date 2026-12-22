@@ -18,7 +18,11 @@ n'envoient rien. Les DSN ne sont jamais dans le dépôt (public) : ils viennent 
 
 Le front n'active ni tracing ni session replay, et aucun des deux côtés n'envoie de données
 personnelles (`send_default_pii: false`). Les erreurs HTTP 4xx, les accès refusés et les échecs
-d'authentification sont filtrés (`App\Sentry\BeforeSendCallback`).
+d'authentification sont filtrés (`App\Sentry\BeforeSendCallback`). Hors prod seulement
+(environnement `nonprod`, `staging` ou `preprod`, jamais `production` ni un environnement vide ou inconnu),
+les erreurs de connexion à la base (`ConnectionException`, `ConnectionLost`, PDO `SQLSTATE[08006]`,
+« terminating connection due to administrator command ») le sont aussi, même enveloppées par Messenger :
+la préprod est coupée la nuit et le week-end, et les commandes lancées avant la base au redémarrage n'en génèrent que du bruit.
 
 ## Où les définir
 
