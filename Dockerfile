@@ -66,6 +66,8 @@ RUN apk add --no-cache \
         libssl3 \
 	;
 
+# redis 6.4.0 ne compile pas avec install-php-extensions 2.13.4 (php_phpser_api.h manquant) :
+# version fixe, à retirer quand l'installateur la gère.
 RUN set -eux; \
     install-php-extensions \
     	intl \
@@ -73,7 +75,7 @@ RUN set -eux; \
     	apcu \
 		opcache \
     	xsl \
-    	redis \
+    	redis-6.3.0 \
     	bcmath \
     ;
 
