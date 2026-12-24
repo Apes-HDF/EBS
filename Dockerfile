@@ -4,7 +4,7 @@
 
 
 # https://docs.docker.com/engine/reference/builder/#understand-how-arg-and-from-interact
-ARG PHP_VERSION=8.2.36
+ARG PHP_VERSION=8.2.37
 ARG CADDY_VERSION=2.11.4
 # Caddy binary version, can be ahead of the base image (CADDY_VERSION)
 ARG CADDY_BUILD_VERSION=2.11.6
@@ -66,6 +66,8 @@ RUN apk add --no-cache \
         libssl3 \
 	;
 
+# redis 6.4.0 ne compile pas avec install-php-extensions 2.13.4 (php_phpser_api.h manquant) :
+# version fixe, à retirer quand l'installateur la gère.
 RUN set -eux; \
     install-php-extensions \
     	intl \
@@ -73,7 +75,7 @@ RUN set -eux; \
     	apcu \
 		opcache \
     	xsl \
-    	redis \
+    	redis-6.3.0 \
     	bcmath \
     ;
 
