@@ -26,14 +26,20 @@
 version: 2
 
 # Dependabot only reaches the hosts of its egress allowlist and the registries
-# declared here. These chart repositories are public but not on that list.
+# declared here. These chart repositories are public but not on that list. The
+# credentials are dummies: GitHub rejects the whole file when a helm-registry has
+# none.
 registries:
   meilisearch-charts:
     type: helm-registry
     url: https://meilisearch.github.io/meilisearch-kubernetes
+    username: anonymous
+    password: anonymous
   maildev-charts:
     type: helm-registry
     url: https://pando85.github.io/helm-maildev
+    username: anonymous
+    password: anonymous
 
 updates:
   - package-ecosystem: composer
