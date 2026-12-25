@@ -13,13 +13,28 @@
 # one: the other groups therefore explicitly exclude patch updates, otherwise they
 # would capture them and the mixed minor+patch pull request would not be merged.
 # They keep collecting the minor updates for review.
-# Major version updates are ignored on composer and npm: they are out of the
-# maintenance contract and handled manually (quoted to the client). The ignore
-# rule only concerns version updates: security updates with a minor or patch fix
-# are still proposed.
+# Major version updates are ignored on composer, npm and helm: they are out of the
+# maintenance contract and handled manually (quoted to the client). The rule only
+# concerns version updates: security updates with a minor or patch fix are still
+# proposed.
+# On npm this goes through `allow.update-types`, never through `ignore: "*"`:
+# Dependabot matches `ignore` on the name only when it fetches local path
+# dependencies, so "*" also drops `file:vendor/symfony/ux-autocomplete/assets`
+# and every yarn.lock update then fails.
 # `allow: dependency-type: all` on composer and npm also updates indirect
 # dependencies in the lockfile (e.g. Symfony components pulled in by a bundle).
 version: 2
+
+# Dependabot only reaches the hosts of its egress allowlist and the registries
+# declared here. These chart repositories are public but not on that list.
+registries:
+  meilisearch-charts:
+    type: helm-registry
+    url: https://meilisearch.github.io/meilisearch-kubernetes
+  maildev-charts:
+    type: helm-registry
+    url: https://pando85.github.io/helm-maildev
+
 updates:
   - package-ecosystem: composer
     directory: /
@@ -65,9 +80,7 @@ updates:
     cooldown: { default-days: 7, semver-major-days: 30 }
     allow:
       - dependency-type: all
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
     groups:
       npm-patch:
         applies-to: version-updates
@@ -85,11 +98,15 @@ updates:
 
   - package-ecosystem: helm
     directory: /helm/chart
+    registries: [meilisearch-charts, maildev-charts]
     schedule: { interval: weekly, day: monday }
     commit-message:
       prefix: "chore(deps)"
     # semver-*-days is not supported for helm (nor docker): default-days only
     cooldown: { default-days: 7 }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       helm-patch:
         applies-to: version-updates
@@ -98,7 +115,7 @@ updates:
       helm:
         applies-to: version-updates
         patterns: ["*"]
-        update-types: ["minor", "major"]
+        update-types: ["minor"]
 
   - package-ecosystem: github-actions
     directory: /
