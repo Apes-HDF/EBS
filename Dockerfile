@@ -16,7 +16,7 @@ ARG KLAUSPOST_COMPRESS_VERSION=1.20.2
 ARG GO_VERSION=1.26
 
 # yarn build
-FROM node:22 AS yarn_build
+FROM node:26 AS yarn_build
 WORKDIR /usr/app
 RUN corepack enable && corepack prepare yarn@1.22.22 --activate
 RUN apt-get update && apt-get install tar
