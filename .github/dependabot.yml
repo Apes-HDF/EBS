@@ -23,6 +23,9 @@
 # and every yarn.lock update then fails.
 # `allow: dependency-type: all` on composer and npm also updates indirect
 # dependencies in the lockfile (e.g. Symfony components pulled in by a bundle).
+# `ignore` only filters the dependency being updated, not what the resolver pulls
+# along with it: a patch update could still bring Symfony 7 components or Guzzle 8.
+# On composer, the `conflict` section of composer.json blocks these majors.
 version: 2
 
 # Dependabot only reaches the hosts of its egress allowlist and the registries
@@ -87,6 +90,17 @@ updates:
     allow:
       - dependency-type: all
         update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+    # By name and with `update-types` only, so security updates are still proposed.
+    ignore:
+      # webpack >= 5.112 breaks the build with stimulus-bridge 3 (pinned to 5.111.1)
+      - dependency-name: webpack
+        update-types: ["version-update:semver-minor"]
+      # pinned in package.json, updated by hand
+      - dependency-name: eslint
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+      # cacheable 2.6 (eslint cache) pulls new majors of hookified and hashery
+      - dependency-name: cacheable
+        update-types: ["version-update:semver-minor"]
     groups:
       npm-patch:
         applies-to: version-updates

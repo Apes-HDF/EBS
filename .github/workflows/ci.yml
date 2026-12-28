@@ -15,6 +15,9 @@ jobs:
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         name: Docker build
         runs-on: ubuntu-latest
+        env:
+            # certains runners GitHub ont un proxy sur 127.0.0.2:443, qui empêche de publier sur 0.0.0.0:443
+            HTTP_BIND_IP: 127.0.0.1
         steps:
             - name: Checkout
               uses: actions/checkout@v7
