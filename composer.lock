@@ -3161,16 +3161,16 @@
         },
         {
             "name": "giggsey/libphonenumber-for-php",
-            "version": "8.13.55",
+            "version": "8.13.55.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/giggsey/libphonenumber-for-php.git",
-                "reference": "6e28b3d53cf96d7f41c83d9b80b6021ecbd00537"
+                "reference": "28b7d8a0321b268c425473a1ff7f70184431dce3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/giggsey/libphonenumber-for-php/zipball/6e28b3d53cf96d7f41c83d9b80b6021ecbd00537",
-                "reference": "6e28b3d53cf96d7f41c83d9b80b6021ecbd00537",
+                "url": "https://api.github.com/repos/giggsey/libphonenumber-for-php/zipball/28b7d8a0321b268c425473a1ff7f70184431dce3",
+                "reference": "28b7d8a0321b268c425473a1ff7f70184431dce3",
                 "shasum": ""
             },
             "require": {
@@ -3234,7 +3234,8 @@
                 "issues": "https://github.com/giggsey/libphonenumber-for-php/issues",
                 "source": "https://github.com/giggsey/libphonenumber-for-php"
             },
-            "time": "2025-02-14T08:14:08+00:00"
+            "time": "2026-12-23T10:20:31+00:00",
+            "published-time": "2026-12-23T10:33:50+00:00"
         },
         {
             "name": "giggsey/locale",
@@ -6184,16 +6185,16 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "2.73.0",
+            "version": "2.74.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "9228ce90e1035ff2f0db84b40ec2e023ed802075"
+                "reference": "32385a1a6255e6bde49370d33429a1c43317828f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/9228ce90e1035ff2f0db84b40ec2e023ed802075",
-                "reference": "9228ce90e1035ff2f0db84b40ec2e023ed802075",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/32385a1a6255e6bde49370d33429a1c43317828f",
+                "reference": "32385a1a6255e6bde49370d33429a1c43317828f",
                 "shasum": ""
             },
             "require": {
@@ -6287,7 +6288,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-01-08T20:10:23+00:00"
+            "time": "2026-12-26T15:29:33+00:00",
+            "published-time": "2026-12-26T16:08:00+00:00"
         },
         {
             "name": "nette/schema",
@@ -20636,5 +20638,5 @@
     "platform-overrides": {
         "php": "8.2.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
