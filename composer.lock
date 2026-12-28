@@ -442,8 +442,7 @@
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
                 "source": "https://github.com/aws/aws-sdk-php/tree/3.415.6"
             },
-            "time": "2026-12-23T19:03:15+00:00",
-            "published-time": "2026-12-23T19:10:53+00:00"
+            "time": "2026-12-23T19:03:15+00:00"
         },
         {
             "name": "brick/math",
@@ -2684,8 +2683,7 @@
                 "issues": "https://github.com/googleapis/php-jwt/issues",
                 "source": "https://github.com/googleapis/php-jwt/tree/v7.3.1"
             },
-            "time": "2026-12-16T02:48:32+00:00",
-            "published-time": "2026-12-16T02:57:56+00:00"
+            "time": "2026-12-16T02:48:32+00:00"
         },
         {
             "name": "friendsofphp/proxy-manager-lts",
@@ -3236,8 +3234,7 @@
                 "issues": "https://github.com/giggsey/libphonenumber-for-php/issues",
                 "source": "https://github.com/giggsey/libphonenumber-for-php"
             },
-            "time": "2026-12-23T10:20:31+00:00",
-            "published-time": "2026-12-23T10:33:50+00:00"
+            "time": "2026-12-23T10:20:31+00:00"
         },
         {
             "name": "giggsey/locale",
@@ -3365,8 +3362,7 @@
                 "issues": "https://github.com/googleapis/google-auth-library-php/issues",
                 "source": "https://github.com/googleapis/google-auth-library-php/tree/v1.56.1"
             },
-            "time": "2026-12-16T02:48:32+00:00",
-            "published-time": "2026-12-16T02:56:35+00:00"
+            "time": "2026-12-16T02:48:32+00:00"
         },
         {
             "name": "google/cloud-core",
@@ -3433,8 +3429,7 @@
             "support": {
                 "source": "https://github.com/googleapis/google-cloud-php-core/tree/v1.75.1"
             },
-            "time": "2026-12-16T02:48:32+00:00",
-            "published-time": "2026-12-16T02:57:09+00:00"
+            "time": "2026-12-16T02:48:32+00:00"
         },
         {
             "name": "google/cloud-storage",
@@ -3492,8 +3487,7 @@
             "support": {
                 "source": "https://github.com/googleapis/google-cloud-php-storage/tree/v2.8.1"
             },
-            "time": "2026-12-16T02:48:32+00:00",
-            "published-time": "2026-12-16T02:58:19+00:00"
+            "time": "2026-12-16T02:48:32+00:00"
         },
         {
             "name": "google/common-protos",
@@ -3615,8 +3609,7 @@
                 "issues": "https://github.com/googleapis/gax-php/issues",
                 "source": "https://github.com/googleapis/gax-php/tree/v1.52.2"
             },
-            "time": "2026-12-16T02:48:32+00:00",
-            "published-time": "2026-12-16T02:57:50+00:00"
+            "time": "2026-12-16T02:48:32+00:00"
         },
         {
             "name": "google/grpc-gcp",
@@ -3749,8 +3742,7 @@
             "support": {
                 "source": "https://github.com/protocolbuffers/protobuf-php/tree/v5.37.1"
             },
-            "time": "2026-12-18T18:07:40+00:00",
-            "published-time": "2026-12-18T18:07:48+00:00"
+            "time": "2026-12-18T18:07:40+00:00"
         },
         {
             "name": "grpc/grpc",
@@ -3794,8 +3786,7 @@
             "support": {
                 "source": "https://github.com/grpc/grpc-php/tree/v1.86.1"
             },
-            "time": "2026-12-16T03:36:57+00:00",
-            "published-time": "2026-12-16T03:37:02+00:00"
+            "time": "2026-12-16T03:36:57+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",
@@ -4665,8 +4656,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-25T14:33:09+00:00",
-            "published-time": "2026-12-25T14:39:09+00:00"
+            "time": "2026-12-25T14:33:09+00:00"
         },
         {
             "name": "league/config",
@@ -6297,8 +6287,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-26T15:29:33+00:00",
-            "published-time": "2026-12-26T16:08:00+00:00"
+            "time": "2026-12-26T15:29:33+00:00"
         },
         {
             "name": "nette/schema",
@@ -8862,8 +8851,7 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-12-17T15:56:23+00:00",
-            "published-time": "2026-12-17T16:20:31+00:00"
+            "time": "2026-12-17T15:56:23+00:00"
         },
         {
             "name": "snc/redis-bundle",
@@ -12007,8 +11995,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-18T13:04:38+00:00",
-            "published-time": "2026-12-18T13:07:19+00:00"
+            "time": "2026-12-18T13:04:38+00:00"
         },
         {
             "name": "symfony/notifier",
@@ -15132,8 +15119,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T14:31:19+00:00",
-            "published-time": "2026-12-16T10:20:42+00:00"
+            "time": "2026-12-15T14:31:19+00:00"
         },
         {
             "name": "symfony/validator",
@@ -16026,8 +16012,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-18T00:12:37+00:00",
-            "published-time": "2026-12-19T18:44:08+00:00"
+            "time": "2026-12-18T00:12:37+00:00"
         },
         {
             "name": "twig/html-extra",
@@ -16169,16 +16154,16 @@
         },
         {
             "name": "twig/intl-extra",
-            "version": "v3.31.0",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/intl-extra.git",
-                "reference": "dd065c6d2ae1b63c5b88ebd2c23b98e1cd6a201a"
+                "reference": "a89c97f89676265df74a1a2ed83acac942a8af24"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/intl-extra/zipball/dd065c6d2ae1b63c5b88ebd2c23b98e1cd6a201a",
-                "reference": "dd065c6d2ae1b63c5b88ebd2c23b98e1cd6a201a",
+                "url": "https://api.github.com/repos/twigphp/intl-extra/zipball/a89c97f89676265df74a1a2ed83acac942a8af24",
+                "reference": "a89c97f89676265df74a1a2ed83acac942a8af24",
                 "shasum": ""
             },
             "require": {
@@ -16217,7 +16202,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/twigphp/intl-extra/tree/v3.31.0"
+                "source": "https://github.com/twigphp/intl-extra/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -16229,7 +16214,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T16:18:07+00:00"
+            "time": "2026-12-19T18:42:50+00:00"
         },
         {
             "name": "twig/markdown-extra",
@@ -16955,8 +16940,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-15T21:34:37+00:00",
-            "published-time": "2026-12-15T21:35:17+00:00"
+            "time": "2026-12-15T21:34:37+00:00"
         },
         {
             "name": "composer/xdebug-handler",
@@ -17018,8 +17002,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-15T11:02:00+00:00",
-            "published-time": "2026-12-15T11:27:50+00:00"
+            "time": "2026-12-15T11:02:00+00:00"
         },
         {
             "name": "ekino/phpstan-banned-code",
@@ -20656,5 +20639,5 @@
     "platform-overrides": {
         "php": "8.2.0"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
