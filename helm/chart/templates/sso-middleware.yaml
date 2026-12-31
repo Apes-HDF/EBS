@@ -1,0 +1,31 @@
+{{- if and .Values.route.enabled .Values.route.sso.enabled }}
+{{- $svc := .Values.route.sso.service }}
+{{- $base := printf "http://%s.%s.svc.cluster.local:%v" $svc.name $svc.namespace $svc.port }}
+# 1) Authentication: ForwardAuth to the central oauth2-proxy. 202 when the session cookie is
+#    valid, otherwise a redirect to Dex (GitHub for the team, guest accounts for clients).
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ include "plateforme-ebs" . }}-sso
+  labels:
+    {{- include "plateforme-ebs.labels" . | nindent 4 }}
+spec:
+  forwardAuth:
+    address: {{ $base }}/
+{{- with .Values.route.sso.allowedGroups }}
+{{- $encoded := list }}
+{{- range . }}{{- $encoded = append $encoded (urlquery .) }}{{- end }}
+---
+# 2) Authorization: the user (already authenticated by the middleware above) must belong to one
+#    of these Dex groups, otherwise 403.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ include "plateforme-ebs" $ }}-sso-groups
+  labels:
+    {{- include "plateforme-ebs.labels" $ | nindent 4 }}
+spec:
+  forwardAuth:
+    address: {{ printf "%s/oauth2/auth?allowed_groups=%s" $base (join "," $encoded) | quote }}
+{{- end }}
+{{- end }}
