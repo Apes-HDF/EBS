@@ -23,10 +23,37 @@ spec:
     - {{ . }}
     {{- end }}
   rules:
+    {{- if .Values.route.sso.enabled }}
+    {{- $svc := .Values.route.sso.service }}
+    # oauth2-proxy endpoints (sign-in form, /oauth2/start) served on the site's own host
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /oauth2
+      backendRefs:
+        - name: {{ $svc.name }}
+          namespace: {{ $svc.namespace }}
+          port: {{ $svc.port }}
+    {{- end }}
     - matches:
         - path:
             type: PathPrefix
             value: /
+      {{- if .Values.route.sso.enabled }}
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: {{ include "plateforme-ebs" . }}-sso
+        {{- if .Values.route.sso.allowedGroups }}
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: {{ include "plateforme-ebs" . }}-sso-groups
+        {{- end }}
+      {{- end }}
       backendRefs:
         - name: {{ include "plateforme-ebs" $ }}
           port: {{ .Values.service.port }}

@@ -224,6 +224,19 @@ route:
   host: ""
   # -- Additional hostnames routed to the same backend.
   extraHosts: []
+  # -- SSO in front of the site: Traefik ForwardAuth to the cluster's central oauth2-proxy
+  # (fluxcd infrastructure/oauth2-proxy: GitHub via Dex for the team, Dex guest accounts for
+  # externals). Requires a ReferenceGrant in the oauth2-proxy namespace for this release's
+  # namespace.
+  sso:
+    enabled: false
+    # -- Dex groups allowed on the site (OR). GitHub teams come as "coopTilleuls:<Team name>",
+    # guest accounts as "client-<name>". When empty, any authenticated user gets in.
+    allowedGroups: []
+    service:
+      name: oauth2-proxy
+      namespace: infra-oauth2-proxy
+      port: 80
 
 resources:
   # We usually recommend not to specify default resources and to leave this as a conscious
